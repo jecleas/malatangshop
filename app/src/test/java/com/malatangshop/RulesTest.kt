@@ -6,7 +6,7 @@ import org.junit.Test
 class RulesTest {
     private fun shopping(vararg f: Food) = GameState(null).apply { newBowl(); f.forEach { add(it) } }
 
-    @Test fun everyPriceIsWholeDollars() { for (f in Food.entries) { assertEquals(0, f.grams % GRAMS_PER_DOLLAR); assertTrue(f.grams > 0) } }
+    @Test fun everyPriceIsWholeDollars() { for (f in Food.entries) { assertEquals(0, f.grams % GRAMS_PER_DOLLAR); assertTrue(foodPrice(listOf(f)) in 1..3) } }   // the clue says $1, $2 or $3
 
     @Test fun shelvesAreFilledButNotOverfull() { for (a in Aisle.entries) assertTrue(Food.entries.count { it.aisle == a } in 3..6) }
 

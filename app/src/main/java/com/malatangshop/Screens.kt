@@ -155,7 +155,7 @@ private fun Shelf(a: Aisle, height: Float, board: DragBoard<Food>, dropY: Float,
             }
         }
         if (first > 0) Box(Modifier.offset(0.dp, (height * 0.09f).dp).fillMaxWidth().height((height * 0.24f).dp), contentAlignment = Alignment.Center) {
-            Txt("The heavier your bowl,\nthe more it costs!", 18, lerp(a.color, Pal.ink, 0.45f), align = TextAlign.Center)
+            Txt("How much will\nyour bowl cost?", 18, lerp(a.color, Pal.ink, 0.45f), align = TextAlign.Center)
         }
         Txt(a.title, 18, Color.White, modifier = Modifier.align(Alignment.TopCenter).offset(y = (height * 0.004f).dp).background(lerp(a.color, Pal.ink, 0.3f), RoundedCornerShape(14.dp)).padding(horizontal = 16.dp, vertical = 3.dp))
     }
@@ -189,7 +189,7 @@ fun SoupScreen(game: GameState) {
             }
         }
         BowlPx(game.s.bowl, 236.dp)
-        Btn("Weigh my bowl ▶", Pal.red, 22, Modifier.fillMaxWidth().padding(bottom = 8.dp), enabled = game.s.soup != null) { game.toTill() }
+        Btn("Guess the price ▶", Pal.red, 22, Modifier.fillMaxWidth().padding(bottom = 8.dp), enabled = game.s.soup != null) { game.toTill() }
     }
 }
 
@@ -215,7 +215,7 @@ fun TillScreen(game: GameState) {
                     counted && game.stars == 2 -> "Ooh, so close! Great guess!"
                     counted -> "Good try! It's ${money(game.total)}."
                     done -> "Let me see…"
-                    else -> "It weighs ${weight(game.s.bowl)} grams! How much do you think it costs?"
+                    else -> "What a yummy bowl! How much do you think it costs?"
                 }, 246.dp, 17, Modifier.align(Alignment.TopEnd).offset((-2).dp, 4.dp),
             )
             Image(Pictures.named("counter"), null, Modifier.align(Alignment.BottomCenter).size(410.dp, 182.dp), contentScale = ContentScale.FillBounds)
@@ -230,13 +230,13 @@ fun TillScreen(game: GameState) {
                     Txt(money(game.s.guess), 46, Pal.darkGreen, align = TextAlign.Center, modifier = Modifier.width(112.dp), maxLines = 1)
                     for (by in listOf(1, 5)) Btn("+$by", Pal.green, 21, Modifier.weight(1f), enabled = game.s.guess < MAX_GUESS) { game.nudge(by) }
                 }
-                if (hint) Txt("Every $GRAMS_PER_DOLLAR grams costs \$1.\nThen add ${money(soup.price)} for the ${soup.title.lowercase()} soup.", 16, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().background(hex(0xFFF1C4), RoundedCornerShape(14.dp)).padding(8.dp))
+                if (hint) Txt("Each food costs \$1, \$2 or \$3.\nThen add ${money(soup.price)} for the ${soup.title.lowercase()} soup.", 16, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().background(hex(0xFFF1C4), RoundedCornerShape(14.dp)).padding(8.dp))
                 else Btn("💡 Give me a clue", Pal.gold, 16, Modifier.width(210.dp)) { hint = true }
             }
             Btn("That's my guess!", Pal.red, 23, Modifier.fillMaxWidth().padding(bottom = 8.dp)) { game.lockGuess() }
         } else {
             Column(Modifier.fillMaxWidth().panel(Color.White, Pal.red, 24.dp).padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Line("Your bowl, ${weight(game.s.bowl)} g", money(foodPrice(game.s.bowl)))
+                Line("Your food", money(foodPrice(game.s.bowl)))
                 Line("${soup.title} soup", money(soup.price))
                 Box(Modifier.fillMaxWidth().height(2.dp).background(Pal.line))
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) { Txt("It costs", 22, modifier = Modifier.weight(1f)); Txt(money(shown.value.roundToInt()), 40, Pal.darkGreen) }
